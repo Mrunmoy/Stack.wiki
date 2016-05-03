@@ -98,3 +98,34 @@ This function takes a pointer to the Stack DS as input parameter.
 This function takes a pointer to the Stack DS as input parameter. 
 * Performs all necessary NULL checks. 
 * Checks if the Stack is Full by comparing the Current Index with the Number of Elements.
+
+---
+
+### Stack Library Usage
+
+To use this library in your project:-
+* First build the project using `make` command. 
+* Copy the `libStack.a` and header files (`stack.h` & `cmn_header.h`) from the `lib` and `inc` directory respectively to your project directory.
+* `#include` the `stack.h` file in your source file.
+* Modify the `stack.h` file contents if you would like to use Dynamic memory allocations by uncommenting the `#define __USE_DYNAMIC_MEMORY` line
+* Create a `Stack_t` instance. For example, look into the test.c file.
+
+    `Stack_t myStack;`
+
+* Initialize the Stack. For example, look into the test.c file.
+
+
+        myStack.Datatype 	      = DT_INT32;
+        myStack.MaxNumberOfElements   = STACK_SIZE;
+    `#ifndef __USE_DYNAMIC_MEMORY`
+
+        myStack.Ptr 		      = myStackData;
+
+    `#endif`
+
+       `Initialize(&myStack);`
+
+* Check for Stack Empty by calling `Empty(&myStack)` and comparing its return value with `Stk_EMPTY`.
+* Check for Stack Full by calling `Full(&myStack)` and comparing its return value with `Stk_FULL`.
+
+
