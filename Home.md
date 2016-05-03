@@ -87,3 +87,14 @@ This function takes a pointer to the Stack DS and the container for the element 
 * Checks if the Stack is Empty.
 * Depending upon the type of data used in the Stack init, the new element is popped and copied into the container.
 
+
+#### Empty() Function
+This function takes a pointer to the Stack DS as input parameter. 
+* Performs all necessary NULL checks. 
+* Checks if the Stack is Empty by comparing the Current Index with 0.
+
+
+#### Full() Function
+This function takes a pointer to the Stack DS as input parameter. 
+* Performs all necessary NULL checks. 
+* Checks if the Stack is Full by comparing the Current Index with the Number of Elements.
