@@ -1,13 +1,89 @@
 # Welcome to the Stack wiki!
 
-## This is an implementation of a Stack data structure in C.  
+### This is an implementation of a Stack data structure in C.  
 
 This is a C Static library project with included test code.
 
 The `Stack_t` data structure has the following attributes:-
+- DataType ( The type of data which the stack will be handling)
+- Ptr (Pointer to the stack memory)
+- MaxNumberOfElements (The maximum number of elements the stack can accommodate)
+- Current (The current number of elements in the stack, also used as stack index)
 
 
+#### Stack data structure
+---
+
+	/*! \struct Stack_t
+		\brief  Stack Data Structure Definition.
+
+	   Stack Data Structure Definition
+	   used for all stack operations.
+	*/
+	struct Stack_t
+	{
+		//! Datatype.
+		/*!
+				  The Data Type used in the stack.
+		 */
+		DataType_t Datatype;
+		//! Ptr.
+		/*!
+				  Pointer to the Stack Data.
+		 */
+		void *Ptr;
+		//! MaxNumberOfElements.
+		/*!
+				  total number of elements in the stack.
+		 */
+		size_t MaxNumberOfElements;
+		//! Current.
+		/*!
+				  stack element count and current position.
+		 */
+		size_t Current;
+	}__ATTRIBUTE__(packed);
+	typedef struct Stack_t Stack_t;
+	typedef struct Stack_t * PStack_t;
+
+---
+
+#### Stack Operations
+The operations allowed on the Stack DS are:-
+- Initialize Stack
+- Push Element
+- Pop Element
+- Stack Empty Check
+- Stack Full Check
+- De-initialize Stack
 
 
+---
 
-1. [Basic Pointers](https://github.com/Mrunmoy/HelloPointers/wiki/Basic-Pointers)
+#### Initialize() Function
+This function takes a pointer to the Stack DS as input parameter. 
+* Performs all necessary NULL checks. 
+* Determines size of memory required to be initialized based on the data type used.
+* In case of Dynamic memory Version, uses `malloc()` to allocate memory. In case of static, it simply assumes that the memory will be preallocated to the Stack Pointer input Parameter.
+* Sets the Stack to 0s.
+
+
+#### DeInitialize() Function
+This function takes a pointer to the Stack DS as input parameter. 
+* Performs all necessary NULL checks. 
+* Frees Stack Memory.
+
+
+#### Push() Function
+This function takes a pointer to the Stack DS and the element to be pushed as input parameters. 
+* Performs all necessary NULL checks. 
+* Checks if the Stack is Full.
+* Depending upon the type of data used in the Stack init, the new element is inserted.
+
+
+#### Pop() Function
+This function takes a pointer to the Stack DS and the container for the element to be popped as input parameters. 
+* Performs all necessary NULL checks. 
+* Checks if the Stack is Empty.
+* Depending upon the type of data used in the Stack init, the new element is popped and copied into the container.
+
