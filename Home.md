@@ -125,7 +125,8 @@ To use this library in your project:-
 
        `Initialize(&myStack);`
 
-* Check for Stack Empty by calling `Empty(&myStack)` and comparing its return value with `Stk_EMPTY`.
-* Check for Stack Full by calling `Full(&myStack)` and comparing its return value with `Stk_FULL`.
+    Compare the return value with enum value `Stk_OK` to confirm if Initialization was successful.
 
-
+* Check for Stack Empty by calling `Empty(&myStack)` and comparing its return value with  enum value `Stk_EMPTY`.
+* Check for Stack Full by calling `Full(&myStack)` and comparing its return value with  enum value `Stk_FULL`.
+* Call `DeInitialize(&myStack)` at the end of your program.
