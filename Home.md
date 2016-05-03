@@ -130,3 +130,10 @@ To use this library in your project:-
 * Check for Stack Empty by calling `Empty(&myStack)` and comparing its return value with  enum value `Stk_EMPTY`.
 * Check for Stack Full by calling `Full(&myStack)` and comparing its return value with  enum value `Stk_FULL`.
 * Call `DeInitialize(&myStack)` at the end of your program.
+* Compile & link your program with -lStack flag.
+
+I hope you will find it useful.
+
+Any comments, suggestions are welcome.
+
+Thank you.
